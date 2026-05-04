@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
+const assetPath = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 const experience = [
   {
     company: "Real Seguro Viagem",
@@ -8,7 +10,7 @@ const experience = [
       "Building and maintaining full-stack web applications using Ruby on Rails, JavaScript, Svelte, and Angular. Working on backend features, API integrations, automated tests, CI/CD workflows, and performance improvements for a production travel insurance platform.",
     date: "Oct 2022 - Now",
     location: "Porto Alegre, BR",
-    logo: "/real-logo.avif",
+    logo: assetPath("real-logo.avif"),
   },
   {
     company: "Secretariat of Social Defense - Government of Pernambuco",
@@ -17,7 +19,7 @@ const experience = [
       "Developed web and mobile interfaces using React, TypeScript, and React Native for internal systems used by public security teams. Worked with REST API integrations, prototypes, agile routines, and user-focused interfaces for real-world government applications.",
     date: "Aug 2022 - Jun 2024",
     location: "Pernambuco, BR",
-    logo: "/sds-logo.png",
+    logo: assetPath("sds-logo.png"),
   },
 ];
 
@@ -267,7 +269,7 @@ function App() {
         <header className="panel hero-panel">
           <img
             className="profile-photo"
-            src="/profile.jpg"
+            src={assetPath("profile.jpg")}
             alt="Carlos Henrique"
           />
           <div className="min-w-0 flex-1">
