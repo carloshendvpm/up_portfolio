@@ -107,6 +107,27 @@
       </figure>
     </article>
 
+    <article class="project linkpilot" id="linkpilot">
+      <div class="top">
+        <h2>
+          <span class="logo word"><svg viewBox="225 180 584 664" aria-hidden="true"><path d="M328 748V276M328 615C328 370 707 575 707 327" /><circle cx="328" cy="748" r="66" /><circle cx="328" cy="276" r="66" /><circle cx="707" cy="327" r="66" /></svg>LinkPilot</span>
+          <span class="say2 sweep" {@attach sweep}>{c.linkpilot.title}</span>
+        </h2>
+        <div class="stack">
+          {#each c.linkpilot.body as p}<p>{p}</p>{/each}
+          <p class="links"><a href={c.linkpilot.link!.href}>{c.linkpilot.link!.label}</a><a href="{GITHUB}/LinkPilot">{c.linkpilot.code}</a></p>
+        </div>
+      </div>
+      <Film film={() => import('./films/linkpilot.js').then((m) => ({ default: m.film(c.lang) }))} label={c.linkpilot.film!.label} scenes={c.linkpilot.film!.scenes} play={c.play} pause={c.pause} still={3.4} />
+      <figure class="screens">
+        <div class="duo" {@attach drift}>
+          <img class="wide" src={asset(c.linkpilot.wide.src)} alt={c.linkpilot.wide.alt} width="1860" height="1536" loading="lazy" />
+          <img class="pick" src={asset(c.linkpilot.pick.src)} alt={c.linkpilot.pick.alt} width="1060" height="1056" loading="lazy" />
+        </div>
+        <figcaption>{c.linkpilot.demo}</figcaption>
+      </figure>
+    </article>
+
     <article class="project listinha" id="listinha">
       <div class="stack">
         <h2>
@@ -205,12 +226,16 @@
   .project + .project, .others { margin-top: var(--gap); }
   .pagaae { --brand: #0e4d36; --glow: #ffe066; }
   .prontae { --brand: #c2410c; --glow: #ff8a3d; }
+  .linkpilot { --brand: #24345f; --glow: #9be4d8; }
   .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3.500rem); }
   .logo { display: block; height: 2.75rem; width: auto; margin-bottom: 1.75rem; }
   .word { display: flex; align-items: center; gap: 0.7rem; font: 800 2.6rem/1 'Gabarito Variable', var(--text); letter-spacing: -0.045em; }
   .word svg { height: 2.1rem; width: auto; fill: #ff6a1f; }
   .listinha .word { letter-spacing: -0.03em; font-weight: 700; }
   .listinha .word svg { fill: none; stroke: #54c9a9; stroke-width: 2.200; stroke-linejoin: round; }
+  .linkpilot .word svg { fill: #fff; stroke: none; }
+  .linkpilot .word path { fill: none; stroke: #9be4d8; stroke-width: 77; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   .say2 { display: block; }
   .small { font-size: clamp(1.75rem, 3.200vw, 2.5rem); line-height: 1.15; font-family: var(--display); font-weight: 400; }
 
@@ -219,6 +244,7 @@
   .phone { display: block; width: 100%; height: auto; border-radius: 9% / 4.200%; border: 0.4rem solid #1b1e22; background: #1b1e22; }
   .duo { position: relative; padding: 0 11% 5% 0; }
   .duo .phone { position: absolute; right: 0; bottom: 0; width: 21%; transform: translateY(calc(var(--y, 0) * 7rem)); box-shadow: 0 3rem 5rem -1rem #000; }
+  .pick { position: absolute; right: 0; bottom: 0; width: 38%; height: auto; border-radius: clamp(0.5rem, 1.2vw, 1rem); transform: translateY(calc(var(--y, 0) * 7rem)); box-shadow: 0 3rem 5rem -1rem rgb(0 0 0 / 0.75), 0 0 0 1px rgb(0 0 0 / 0.12); }
   .screens figcaption { margin-top: 1.25rem; font-size: 0.9375rem; }
   .screens .small { margin: clamp(3rem, 7vw, 5rem) 0 1.75rem; }
   .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.500vw, 2rem); }
@@ -267,6 +293,7 @@
   @media (max-width: 40rem) {
     .duo { padding: 0 0 4rem; }
     .duo .phone { width: 36%; right: 0.5rem; transform: none; }
+    .pick { width: 54%; right: 0; transform: none; }
     .path { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
     .path li { flex: 0 0 62%; scroll-snap-align: start; }
   }

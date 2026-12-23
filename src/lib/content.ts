@@ -32,6 +32,7 @@ export interface Content {
   demo: string;
   pagaae: Project & { wide: Shot; phone: Shot };
   prontae: Project & { wide: Shot; pathTitle: string; path: (Shot & { t: string })[] };
+  linkpilot: Project & { wide: Shot; pick: Shot; code: string; demo: string };
   listinha: Project & { alt: string };
   others: { title: string; items: { name: string; d: string; kind: string; href?: string; link?: string }[] };
   about: { title: string; body: string[]; photoAlt: string };
@@ -103,6 +104,22 @@ export const pt: Content = {
       { t: 'Busca', src: 'telas/prontae-pronto.webp', alt: 'Seu pedido está pronto! Pode retirar no balcão.' }
     ]
   },
+  linkpilot: {
+    title: 'O link certo, no perfil certo',
+    body: [
+      'Quem usa o Chrome com um perfil de trabalho e outro pessoal conhece a cena: clica num link e ele abre na conta errada. O LinkPilot recebe o link antes, segue as suas regras e abre no perfil certo. Na dúvida, pergunta.',
+      'É um app nativo para Mac, de código aberto. Não pede conta e não guarda histórico.'
+    ],
+    link: { href: `${GITHUB}/LinkPilot/releases/latest`, label: 'Baixar para Mac' },
+    code: 'Ver o código',
+    demo: 'Telas reais do app, com perfis e regras fictícios.',
+    film: {
+      label: 'Animação do LinkPilot: um link de trabalho abre no perfil pessoal, os links passam a se dividir entre dois perfis, a regra é aplicada e, na dúvida, o app pergunta onde abrir.',
+      scenes: ['O perfil errado', 'A marca', 'Cada link em um perfil', 'As regras', 'A pergunta', 'Só no seu Mac', 'Fim']
+    },
+    wide: { src: 'telas/linkpilot-regras-pt.webp', alt: 'Janela do LinkPilot com cinco regras: GitHub da empresa e Figma abrem em Trabalho, GitHub pessoal e YouTube em Pessoal, Google Docs pergunta.' },
+    pick: { src: 'telas/linkpilot-escolha-pt.webp', alt: 'Janela que pergunta onde abrir um link do Google Docs: Estudos, Pessoal ou Trabalho.' }
+  },
   listinha: {
     title: 'O presente certo começa com uma listinha',
     body: [
@@ -115,7 +132,6 @@ export const pt: Content = {
   others: {
     title: 'E mais alguns',
     items: [
-      { name: 'LinkPilot', d: 'Abre cada link no perfil certo do Chrome: trabalho no de trabalho, o resto no pessoal.', kind: 'macOS', href: `${GITHUB}/LinkPilot`, link: 'Código' },
       { name: 'Balança', d: 'Substitui o app oficial das balanças OKOK, funciona offline e não manda seu peso para a nuvem.', kind: 'iPhone', href: `${GITHUB}/balanca`, link: 'Código' },
       { name: 'Viajeiros', d: 'Roteiro, convites e divisão de gastos de uma viagem em grupo.', kind: 'iPhone' },
       { name: 'Casa dos Gatos', d: 'Responde à pergunta de todo dia: alguém já cuidou dos gatos?', kind: 'Web' },
@@ -220,6 +236,22 @@ export const en: Content = {
       { t: 'Pick up', src: 'telas/prontae-pronto.webp', alt: 'Your order is ready! Pick it up at the counter.' }
     ]
   },
+  linkpilot: {
+    title: 'The right link, in the right profile',
+    body: [
+      'If you use Chrome with one profile for work and another for yourself, you know the scene: you click a link and it opens in the wrong account. LinkPilot gets the link first, follows your rules and opens it in the right profile. When in doubt, it asks.',
+      'It’s a native, open-source Mac app. No account, and it keeps no history.'
+    ],
+    link: { href: `${GITHUB}/LinkPilot/releases/latest`, label: 'Download for Mac' },
+    code: 'See the code',
+    demo: 'Real screens from the app, with fictional profiles and rules.',
+    film: {
+      label: 'LinkPilot animation: a work link opens in the personal profile, then links split between two profiles, a rule is applied and, when in doubt, the app asks where to open.',
+      scenes: ['The wrong profile', 'The brand', 'A profile for each link', 'The rules', 'The question', 'Only on your Mac', 'End']
+    },
+    wide: { src: 'telas/linkpilot-regras-en.webp', alt: 'LinkPilot window with five rules: company GitHub and Figma open in Work, personal GitHub and YouTube in Personal, Google Docs asks.' },
+    pick: { src: 'telas/linkpilot-escolha-en.webp', alt: 'Window asking where to open a Google Docs link: Personal, Studies or Work.' }
+  },
   listinha: {
     title: 'The right gift starts with a little list',
     body: [
@@ -232,7 +264,6 @@ export const en: Content = {
   others: {
     title: 'And a few more',
     items: [
-      { name: 'LinkPilot', d: 'Opens every link in the right Chrome profile: work in the work one, the rest in the personal one.', kind: 'macOS', href: `${GITHUB}/LinkPilot`, link: 'Code' },
       { name: 'Balança', d: 'Replaces the official app for OKOK smart scales, works offline and keeps your weight off the cloud.', kind: 'iPhone', href: `${GITHUB}/balanca`, link: 'Code' },
       { name: 'Viajeiros', d: 'Itinerary, invites and shared expenses for a group trip.', kind: 'iPhone' },
       { name: 'Casa dos Gatos', d: 'Answers the daily question: has anyone looked after the cats yet?', kind: 'Web' },
