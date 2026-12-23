@@ -24,21 +24,24 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Check
+        run: npm run check
+
       - name: Build
         run: npm run build
         env:
-          BASE_PATH: /up_portfolio/
+          BASE_PATH: /up_portfolio
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: build
 
   deploy:
     environment:

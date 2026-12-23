@@ -1,27 +1,23 @@
-# Carlos Henrique Portfolio
+# Portfólio de Carlos Henrique
 
-React and Tailwind portfolio built with Vite.
+Site pessoal com meus projetos, no ar em https://carloshendvpm.github.io/up_portfolio/ (em inglês: [/en](https://carloshendvpm.github.io/up_portfolio/en)).
 
-## Development
+Feito com SvelteKit, Motion e Three.js. As animações do Pagaae e do Prontaê rodam na própria página, sem vídeo.
+
+## Rodar
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Build
+## Onde mexer
 
-```bash
-npm run build
-```
+- `src/lib/content.ts`: todos os textos, em português e inglês
+- `src/lib/Site.svelte`: a página
+- `src/lib/films/`: as animações dos apps
+- `src/lib/pins.ts`: o quadro de pinos em 3D
 
-## Public Deployment
+## Publicar
 
-This project is configured for GitHub Pages using GitHub Actions.
-
-After pushing to `main`, enable GitHub Pages for the repository and select
-`GitHub Actions` as the source. The project URL will be:
-
-```text
-https://carloshendvpm.github.io/up_portfolio/
-```
+Cada push na `main` publica no GitHub Pages. A versão anterior do site está no ramo `versao-antiga`.

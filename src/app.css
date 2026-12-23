@@ -1,0 +1,50 @@
+:root {
+  --bg: #000;
+  --ink: #eceef0;
+  --mute: #a0a5ab;
+  --line: #22262a;
+  --raise: #0a0b0d;
+  --few: #ffb873; /* só para "os poucos que importam": 6 consultas, valores raros */
+  --display: 'Gloock', 'Times New Roman', serif;
+  --text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono Variable', ui-monospace, monospace;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --gap: clamp(7rem, 15vw, 12rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--mute); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 400; color: var(--ink); text-wrap: balance; letter-spacing: -0.015em; }
+h2 { font-size: clamp(2.25rem, 5.2vw, 4rem); line-height: 1.08; }
+h3 { font-size: 1.0625rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+p { text-wrap: pretty; }
+a { color: var(--ink); text-underline-offset: 0.25em; text-decoration-color: #5a6067; transition: text-decoration-color 0.2s; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+::selection { background: var(--few); color: #000; }
+
+.wrap { width: min(100%, 76rem); margin-inline: auto; padding-inline: var(--gutter); }
+.stack { display: grid; gap: 1.25rem; max-width: 40rem; }
+
+.btn { font: 550 0.9375rem/1 var(--text); color: var(--ink); min-height: 2.75rem; padding: 0 1.125rem; border-radius: 0.875rem; border: 1px solid #34393e; background: linear-gradient(#1d2023, #101214); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color 0.2s, transform 0.15s var(--out); }
+.btn:hover { border-color: #646b72; }
+.btn:active { transform: scale(0.97); }
+.btn.quiet { background: none; border-color: var(--line); color: var(--mute); }
+.btn.quiet:hover { color: var(--ink); border-color: #4a5056; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+/* Superfície das demos: borda fina e um fio de luz no topo */
+.stage { position: relative; border: 1px solid var(--line); border-radius: 1.25rem; background: linear-gradient(#0c0e10, #050607); min-width: 0; }
+.stage::before { content: ''; position: absolute; inset: -1px 12% auto; height: 1px; background: linear-gradient(90deg, transparent, #9aa3ab, transparent); }
+.fine { font-size: 0.875rem; line-height: 1.5; color: #868c93; }
+
+/* A luz passa pelo título conforme a rolagem; sem JS ele já nasce aceso */
+.sweep { background: linear-gradient(100deg, var(--ink) 0 45%, #3c4247 62% 100%) no-repeat calc(100% - var(--lit, 1) * 100%) 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
