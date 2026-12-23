@@ -110,7 +110,7 @@ export const pt: Content = {
       'Quem usa o Chrome com um perfil de trabalho e outro pessoal conhece a cena: clica num link e ele abre na conta errada. O LinkPilot recebe o link antes, segue as suas regras e abre no perfil certo. Na dúvida, pergunta.',
       'É um app nativo para Mac, de código aberto. Não pede conta e não guarda histórico.'
     ],
-    link: { href: `${GITHUB}/LinkPilot/releases/latest`, label: 'Baixar para Mac' },
+    link: { href: 'https://carloshendvpm.github.io/LinkPilot/pt', label: 'Conhecer o LinkPilot' },
     code: 'Ver o código',
     demo: 'Telas reais do app, com perfis e regras fictícios.',
     film: {
@@ -242,7 +242,7 @@ export const en: Content = {
       'If you use Chrome with one profile for work and another for yourself, you know the scene: you click a link and it opens in the wrong account. LinkPilot gets the link first, follows your rules and opens it in the right profile. When in doubt, it asks.',
       'It’s a native, open-source Mac app. No account, and it keeps no history.'
     ],
-    link: { href: `${GITHUB}/LinkPilot/releases/latest`, label: 'Download for Mac' },
+    link: { href: 'https://carloshendvpm.github.io/LinkPilot/', label: 'Visit the LinkPilot site' },
     code: 'See the code',
     demo: 'Real screens from the app, with fictional profiles and rules.',
     film: {
