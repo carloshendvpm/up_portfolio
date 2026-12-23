@@ -68,7 +68,7 @@
   </section>
 
   <section class="wrap" id="projetos">
-    <article class="project pagaae">
+    <article class="project pagaae" id="pagaae">
       <div class="top">
         <h2><img class="logo" src={asset('pagaae.svg')} alt="Pagaae" width="265" height="61" /><span class="say2 sweep" {@attach sweep}>{c.pagaae.title}</span></h2>
         <div class="stack">{#each c.pagaae.body as p}<p>{p}</p>{/each}</div>
@@ -83,7 +83,7 @@
       </figure>
     </article>
 
-    <article class="project prontae">
+    <article class="project prontae" id="prontae">
       <div class="top">
         <h2>
           <span class="logo word"><svg viewBox={SHAPES.sino.box} aria-hidden="true"><path d={SHAPES.sino.d} /></svg>prontaê</span>
@@ -107,7 +107,7 @@
       </figure>
     </article>
 
-    <article class="project listinha">
+    <article class="project listinha" id="listinha">
       <div class="stack">
         <h2>
           <span class="logo word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M2 7h20v5H2ZM12 22V7M12 7H7.500a2.500 2.500 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.500a2.500 2.500 0 1 0 0-5C13 2 12 7 12 7Z" /></svg>listinha</span>
